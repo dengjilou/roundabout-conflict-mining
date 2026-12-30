@@ -16,6 +16,10 @@
 
 在 rdb5 的一个观测区域，回放同时显示车辆来向、穿线时刻和两车速度曲线。在冻结规则后的 30 段记录中，88 组配对里有 6 组通过「不同来向且间隔不超过 2 秒」的筛选。加入降速证据后，待复核清单增加 1 组。[完整报告与复现命令](review.md#降速证据与最终对照)
 
+## 候选样本独立性审计
+
+对 30 段真实 OpenDD 录像产生的 88 个候选配对，随机五折有 34 对存在同一车辆跨折；整段录像分组后为 0 对，各折仍有 17–18 对。这是样本独立性的验证，不是模型准确率提升。[实验方法、反例与复现命令](docs/pair-independence.md) · [审计代码](tools/audit_pairs.py)
+
 ## 本地复现
 
 需要 Python 3.10 或更新版本及浏览器。脚本使用 Python 标准库。下载 [OpenDD example_data](https://data.l3pilot.eu/OpenDD/opendd_v3-example_data.zip) 到 `data/example.zip`。
